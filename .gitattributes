@@ -5,3 +5,7 @@
 *.S text eol=lf
 *.ld text eol=lf
 *.bin binary
+
+# Device-side ALSA/launcher configs keep LF too
+# (CRLF breaks busybox sh on the speaker)
+deploy/** text eol=lf

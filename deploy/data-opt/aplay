@@ -1,0 +1,7 @@
+#!/bin/sh
+# soft volume wrapper (v3): route through ALSA softvol, sync Master Volume -> Amp Soft Volume
+# NOTE: use numid=86 (name-based cset hits a TLV read EPERM on this alsa-lib)
+export ALSA_CONFIG_PATH=/data/opt/asound.conf
+v=$(amixer -c 0 cget numid=41 2>/dev/null | grep ': values=' | grep -oE '[0-9]+$')
+[ -n "$v" ] && amixer -c 0 cset numid=86 $v >/dev/null 2>&1
+exec /usr/bin/aplay "$@" -B 100000 -F 25000

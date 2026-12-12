@@ -1,0 +1,37 @@
+{
+  "capture_device": "mic8",
+  "playback_device": "default",
+  "stream_format": "opus",
+  "playback_sample_rate": 48000,
+  "playback_channels": 2,
+  "playback_period_size": 8192,
+  "gui_local_port": 5678,
+  "gui_remote_port": 5679,
+  "gui_local_ip": "0.0.0.0",
+  "gui_remote_ip": "127.0.0.1",
+  "gui_buffer_size": 4096,
+  "ws_url": "wss://api.tenclass.net/xiaozhi/v1/",
+  "ota_url": "https://api.tenclass.net/xiaozhi/ota/",
+  "ws_token": "test-token",
+  "device_id": "3c:42:7e:15:dd:60",
+  "client_id": "8d413152-8332-4254-8067-861e479da1f9",
+  "hello_format": "opus",
+  "hello_sample_rate": 24000,
+  "hello_channels": 1,
+  "hello_frame_duration": 20,
+  "enable_tts_display": false,
+  "mcp": {
+    "enabled": true,
+    "tools": [
+      {
+        "name": "get_system_status",
+        "description": "获取当前设备的系统状态，包括 CPU 负载、内存使用率、磁盘空间和运行时间。当用户询问系统压力、运行多久、负载情况时调用。",
+        "executable": "./test_tool.sh",
+        "input_schema": {
+          "properties": {},
+          "type": "object"
+        }
+      }
+    ]
+  }
+}
