@@ -11,6 +11,7 @@
 #    don't update last so it retries next round.
 
 DEFAULT_VOL=70
+export ALSA_CONFIG_PATH=/data/opt/asound.conf
 
 # Re-launch self in background once, then return to the boot chain
 if [ "$1" != "--daemon" ]; then
@@ -18,10 +19,12 @@ if [ "$1" != "--daemon" ]; then
     exit 0
 fi
 
-# Boot default: 20% on both the fake control and the real softvol
+# Boot default: 70% on both the fake control and the real softvol.
+# numid=86 only exists in the kernel ctl list after the softvol PCM has been
+# opened once; leave last empty so the loop keeps retrying until it succeeds.
 amixer -c 0 cset numid=41 $DEFAULT_VOL >/dev/null 2>&1
 amixer -c 0 cset numid=86 $DEFAULT_VOL >/dev/null 2>&1
-last=$DEFAULT_VOL
+last=
 
 while true; do
     v=$(amixer -c 0 cget numid=41 2>/dev/null | grep ': values=' | grep -oE '[0-9]+$')

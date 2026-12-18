@@ -24,6 +24,11 @@
 2. [进入 BROM 模式并完成 128 MB NAND 全量只读备份](docs/01-brom-and-backup.md)
 3. [构建并刷入持久化 USRDATA，开启 ADB Shell / Root / SSH / RNDIS](docs/02-root-adb-ssh.md)
 
+完成 Root 后，可按需部署以下用户态增强（全部只写 `/data`，不改签名分区）：
+
+- [内置小智（alarm v58+）](docs/04-xiaozhi-alarm-builtin-v1.1.md)
+- [时间同步、灯环驱动、物理按键与使用说明](docs/05-led-keys-timesync-v1.md)（含 `deploy/etc-boot-d/`、`deploy/data-opt/` 预编译程序与 `tools/daemons/` 源码）
+
 ---
 
 ## 外部依赖说明
