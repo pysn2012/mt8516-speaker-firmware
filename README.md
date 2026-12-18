@@ -28,6 +28,7 @@
 
 - [内置小智（alarm v58+）](docs/04-xiaozhi-alarm-builtin-v1.1.md)
 - [时间同步、灯环驱动、物理按键与使用说明](docs/05-led-keys-timesync-v1.md)（含 `deploy/etc-boot-d/`、`deploy/data-opt/` 预编译程序与 `tools/daemons/` 源码）
+- [小智 MCP 与阶段 0 验证（V1.2）](docs/06-xiaozhi-mcp-v1.2.md)（设备端 MCP 工具发现、语音控制音乐/音量实测与只读探测脚本 `tools/xiaozhi-mcp/probe.py`）
 
 ---
 
